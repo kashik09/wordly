@@ -20,6 +20,7 @@ A Single Page Application (SPA) that provides an interactive dictionary feature 
 - Vanilla JavaScript (ES6+)
 - Free Dictionary API
 - LocalStorage API
+- Ubuntu Font (Google Fonts)
 
 ## How to Use
 
