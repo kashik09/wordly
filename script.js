@@ -3,16 +3,22 @@ const form = document.getElementById('searchForm');
 const wordInput = document.getElementById('wordInput');
 const statusEl = document.getElementById('status');
 const errorEl = document.getElementById('error');
+const resultWord = document.getElementById('resultWord');
+const resultPhonetic = document.getElementById('resultPhonetic');
 const resultBody = document.getElementById('resultBody');
+const audioEl = document.getElementById('audio');
+const playAudioBtn = document.getElementById('playAudio');
 
 // API Configuration
 const API_BASE = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
+let lastWordData = null;
 
 // Initialize app
 init();
 
 function init() {
   form.addEventListener('submit', onSearchSubmit);
+  playAudioBtn.addEventListener('click', () => audioEl.play());
 }
 
 async function onSearchSubmit(e) {
@@ -29,9 +35,12 @@ async function onSearchSubmit(e) {
 
   try {
     const data = await fetchWord(word);
-    console.log('Word data:', data);
+    lastWordData = normalizeApiData(data);
+    renderResult(lastWordData);
     setLoading(false, 'Done.');
   } catch (err) {
+    lastWordData = null;
+    clearResultToEmptyState();
     setLoading(false, '');
     showError(err.message || 'Something went wrong.');
   }
@@ -65,4 +74,143 @@ function setLoading(isLoading, message) {
 function showError(msg) {
   errorEl.textContent = msg;
   statusEl.textContent = '';
+}
+
+function normalizeApiData(apiResponse) {
+  const entry = apiResponse[0];
+
+  const word = entry.word || '';
+  const phonetic =
+    entry.phonetic ||
+    (entry.phonetics && entry.phonetics.find(p => p.text)?.text) ||
+    '';
+
+  const audio =
+    (entry.phonetics && entry.phonetics.find(p => p.audio)?.audio) || '';
+
+  const meanings = (entry.meanings || []).map(m => ({
+    partOfSpeech: m.partOfSpeech || 'unknown',
+    definitions: (m.definitions || []).map(d => ({
+      definition: d.definition || '',
+      example: d.example || '',
+      synonyms: d.synonyms || []
+    })),
+    synonyms: m.synonyms || []
+  }));
+
+  const sourceUrls = entry.sourceUrls || [];
+
+  return { word, phonetic, audio, meanings, sourceUrls };
+}
+
+function renderResult(data) {
+  resultWord.textContent = data.word || 'Unknown word';
+  resultPhonetic.textContent = data.phonetic ? `/${data.phonetic}/` : '';
+
+  // Audio
+  if (data.audio) {
+    audioEl.src = data.audio;
+    playAudioBtn.disabled = false;
+  } else {
+    audioEl.removeAttribute('src');
+    playAudioBtn.disabled = true;
+  }
+
+  // Body
+  resultBody.innerHTML = '';
+
+  if (!data.meanings.length) {
+    resultBody.innerHTML = `<p class="hint">No meanings found for this word.</p>`;
+    return;
+  }
+
+  data.meanings.forEach((meaning) => {
+    const section = document.createElement('section');
+    section.className = 'meaning';
+
+    const title = document.createElement('h4');
+    title.textContent = meaning.partOfSpeech;
+    section.appendChild(title);
+
+    const ol = document.createElement('ol');
+    ol.className = 'definitions';
+
+    meaning.definitions.slice(0, 3).forEach((def) => {
+      const li = document.createElement('li');
+      li.textContent = def.definition;
+
+      if (def.example) {
+        const ex = document.createElement('div');
+        ex.className = 'example';
+        ex.textContent = `Example: ${def.example}`;
+        li.appendChild(ex);
+      }
+
+      const syns = [...(def.synonyms || [])].slice(0, 6);
+      if (syns.length) {
+        const s = document.createElement('div');
+        s.className = 'synonyms';
+        s.textContent = 'Synonyms: ';
+        syns.forEach((w) => {
+          const tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = w;
+          tag.addEventListener('click', () => quickSearch(w));
+          s.appendChild(tag);
+        });
+        li.appendChild(s);
+      }
+
+      ol.appendChild(li);
+    });
+
+    section.appendChild(ol);
+
+    const meaningSyns = [...(meaning.synonyms || [])].slice(0, 8);
+    if (meaningSyns.length) {
+      const s2 = document.createElement('div');
+      s2.className = 'synonyms';
+      s2.textContent = 'More synonyms: ';
+      meaningSyns.forEach((w) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = w;
+        tag.addEventListener('click', () => quickSearch(w));
+        s2.appendChild(tag);
+      });
+      section.appendChild(s2);
+    }
+
+    resultBody.appendChild(section);
+  });
+
+  if (data.sourceUrls.length) {
+    const sources = document.createElement('div');
+    sources.className = 'meaning';
+    sources.innerHTML = `<h4>Sources</h4>`;
+    data.sourceUrls.slice(0, 2).forEach((url) => {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noreferrer noopener';
+      a.textContent = url;
+      a.style.display = 'block';
+      a.style.marginTop = '6px';
+      sources.appendChild(a);
+    });
+    resultBody.appendChild(sources);
+  }
+}
+
+function clearResultToEmptyState() {
+  resultWord.textContent = 'Search something 👀';
+  resultPhonetic.textContent = '';
+  resultBody.innerHTML = `<p class="hint">Your definitions will show here.</p>`;
+  playAudioBtn.disabled = true;
+  audioEl.removeAttribute('src');
+}
+
+function quickSearch(word) {
+  wordInput.value = word;
+  form.requestSubmit();
 }

@@ -81,8 +81,84 @@ body {
   min-height: 20px;
 }
 
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.result-word {
+  margin: 0;
+  font-size: 24px;
+}
+
+.result-phonetic {
+  margin: 6px 0 0;
+  color: #a8b3cf;
+}
+
+.results-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #e8eefc;
+}
+
 .result-body .hint {
   color: #a8b3cf;
+}
+
+.meaning {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.meaning h4 {
+  margin: 0 0 6px;
+  color: #7aa2ff;
+}
+
+.definitions {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.definitions li {
+  margin: 8px 0;
+}
+
+.example {
+  color: #a8b3cf;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.synonyms {
+  margin-top: 8px;
+  color: #a8b3cf;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.08);
+  margin: 4px 6px 0 0;
+  font-size: 12px;
+  cursor: pointer;
 }
 
 .footer {

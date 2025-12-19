@@ -33,6 +33,21 @@
 
     <section class="grid">
       <section class="card results" aria-label="Search results">
+        <div class="results-header">
+          <div>
+            <h2 id="resultWord" class="result-word">Search something 👀</h2>
+            <p id="resultPhonetic" class="result-phonetic"></p>
+          </div>
+
+          <div class="results-actions">
+            <button id="playAudio" type="button" class="btn btn-secondary" disabled>
+              Play audio
+            </button>
+          </div>
+        </div>
+
+        <audio id="audio" preload="none"></audio>
+
         <div id="resultBody" class="result-body">
           <p class="hint">Your definitions will show here.</p>
         </div>
