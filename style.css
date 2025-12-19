@@ -27,6 +27,70 @@ body {
   color: #a8b3cf;
 }
 
+.card {
+  background: #121a2b;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.search {
+  display: flex;
+  gap: 10px;
+}
+
+.search input {
+  flex: 1;
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: transparent;
+  color: #e8eefc;
+  outline: none;
+}
+
+.search input::placeholder {
+  color: #a8b3cf;
+}
+
+.btn {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #7aa2ff;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.status {
+  margin: 10px 0 0;
+  color: #a8b3cf;
+  min-height: 20px;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: #ff6b6b;
+  min-height: 20px;
+}
+
+.result-body .hint {
+  color: #a8b3cf;
+}
+
+.footer {
+  margin-top: 16px;
+  color: #a8b3cf;
+  text-align: center;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
