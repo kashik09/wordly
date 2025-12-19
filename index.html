@@ -43,6 +43,9 @@
             <button id="playAudio" type="button" class="btn btn-secondary" disabled>
               Play audio
             </button>
+            <button id="saveWord" type="button" class="btn btn-secondary" disabled>
+              Save word
+            </button>
           </div>
         </div>
 
@@ -52,6 +55,14 @@
           <p class="hint">Your definitions will show here.</p>
         </div>
       </section>
+
+      <aside class="card saved" aria-label="Saved words">
+        <h3>Saved words</h3>
+        <ul id="savedList" class="saved-list"></ul>
+        <button id="clearSaved" type="button" class="btn btn-danger">
+          Clear saved
+        </button>
+      </aside>
     </section>
 
     <footer class="footer">

@@ -8,6 +8,9 @@ const resultPhonetic = document.getElementById('resultPhonetic');
 const resultBody = document.getElementById('resultBody');
 const audioEl = document.getElementById('audio');
 const playAudioBtn = document.getElementById('playAudio');
+const saveWordBtn = document.getElementById('saveWord');
+const savedList = document.getElementById('savedList');
+const clearSavedBtn = document.getElementById('clearSaved');
 
 // API Configuration
 const API_BASE = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
@@ -17,8 +20,11 @@ let lastWordData = null;
 init();
 
 function init() {
+  renderSaved();
   form.addEventListener('submit', onSearchSubmit);
   playAudioBtn.addEventListener('click', () => audioEl.play());
+  saveWordBtn.addEventListener('click', onSaveWord);
+  clearSavedBtn.addEventListener('click', clearSaved);
 }
 
 async function onSearchSubmit(e) {
@@ -116,6 +122,9 @@ function renderResult(data) {
     playAudioBtn.disabled = true;
   }
 
+  // Save button
+  saveWordBtn.disabled = !data.word;
+
   // Body
   resultBody.innerHTML = '';
 
@@ -200,6 +209,8 @@ function renderResult(data) {
     });
     resultBody.appendChild(sources);
   }
+
+  highlightIfSaved(data.word);
 }
 
 function clearResultToEmptyState() {
@@ -207,10 +218,82 @@ function clearResultToEmptyState() {
   resultPhonetic.textContent = '';
   resultBody.innerHTML = `<p class="hint">Your definitions will show here.</p>`;
   playAudioBtn.disabled = true;
+  saveWordBtn.disabled = true;
   audioEl.removeAttribute('src');
 }
 
 function quickSearch(word) {
   wordInput.value = word;
   form.requestSubmit();
+}
+
+// Saved words functionality
+function getSavedWords() {
+  try {
+    return JSON.parse(localStorage.getItem('wordly_saved') || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function setSavedWords(list) {
+  localStorage.setItem('wordly_saved', JSON.stringify(list));
+}
+
+function onSaveWord() {
+  if (!lastWordData?.word) return;
+
+  const word = lastWordData.word.toLowerCase();
+  const saved = getSavedWords();
+
+  if (!saved.includes(word)) {
+    saved.unshift(word);
+    setSavedWords(saved.slice(0, 20));
+  }
+
+  renderSaved();
+  highlightIfSaved(lastWordData.word);
+}
+
+function clearSaved() {
+  setSavedWords([]);
+  renderSaved();
+  highlightIfSaved(lastWordData?.word || '');
+}
+
+function renderSaved() {
+  const saved = getSavedWords();
+  savedList.innerHTML = '';
+
+  if (!saved.length) {
+    const li = document.createElement('li');
+    li.textContent = 'No saved words';
+    li.style.cursor = 'default';
+    li.style.opacity = '0.7';
+    savedList.appendChild(li);
+    return;
+  }
+
+  saved.forEach((w) => {
+    const li = document.createElement('li');
+    li.textContent = w;
+    li.addEventListener('click', () => quickSearch(w));
+    savedList.appendChild(li);
+  });
+}
+
+function highlightIfSaved(word) {
+  const saved = getSavedWords();
+  const active = (word || '').toLowerCase();
+
+  [...savedList.children].forEach((li) => {
+    li.classList.toggle('active', li.textContent === active);
+  });
+
+  const resultsCard = document.querySelector('.results');
+  if (resultsCard) {
+    resultsCard.style.boxShadow = saved.includes(active)
+      ? '0 0 0 3px rgba(122,162,255,0.18)'
+      : 'none';
+  }
 }
