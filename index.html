@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordly Dictionary</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Wordly 📚</h1>
+      <p class="subtitle">Search a word, get definitions, synonyms, and pronunciation - no page reload.</p>
+    </header>
+
+    <section class="card">
+      <form id="searchForm" class="search" aria-label="Dictionary search form">
+        <label class="sr-only" for="wordInput">Search for a word</label>
+        <input
+          id="wordInput"
+          name="word"
+          type="text"
+          placeholder="Type a word (e.g., resilience)"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn">Search</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="error" class="error" role="alert" aria-live="assertive"></p>
+    </section>
+
+    <section class="grid">
+      <section class="card results" aria-label="Search results">
+        <div id="resultBody" class="result-body">
+          <p class="hint">Your definitions will show here.</p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <small>Powered by Free Dictionary API.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
