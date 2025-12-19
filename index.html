@@ -18,7 +18,10 @@
 
       <div class="header-actions">
         <button id="themeToggle" type="button" class="btn btn-secondary" aria-label="Toggle theme">
-          <span class="btn-icon">🌓</span> Toggle theme
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          Toggle theme
         </button>
       </div>
     </header>
@@ -34,7 +37,13 @@
           autocomplete="off"
           required
         />
-        <button type="submit" class="btn"><span class="btn-icon">🔍</span> Search</button>
+        <button type="submit" class="btn">
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          Search
+        </button>
       </form>
 
       <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -51,10 +60,20 @@
 
           <div class="results-actions">
             <button id="playAudio" type="button" class="btn btn-secondary" disabled>
-              <span class="btn-icon">🔊</span> Play audio
+              <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              Play audio
             </button>
             <button id="saveWord" type="button" class="btn btn-secondary" disabled>
-              <span class="btn-icon">💾</span> Save word
+              <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              Save word
             </button>
           </div>
         </div>
@@ -67,10 +86,20 @@
       </section>
 
       <aside class="card saved" aria-label="Saved words">
-        <h3>💾 Saved words</h3>
+        <h3>
+          <svg style="display: inline-block; vertical-align: middle; margin-right: 4px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Saved words
+        </h3>
         <ul id="savedList" class="saved-list"></ul>
         <button id="clearSaved" type="button" class="btn btn-danger">
-          <span class="btn-icon">🗑️</span> Clear saved
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18"></path>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+          </svg>
+          Clear saved
         </button>
       </aside>
     </section>
