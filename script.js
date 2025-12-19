@@ -11,6 +11,7 @@ const playAudioBtn = document.getElementById('playAudio');
 const saveWordBtn = document.getElementById('saveWord');
 const savedList = document.getElementById('savedList');
 const clearSavedBtn = document.getElementById('clearSaved');
+const themeToggle = document.getElementById('themeToggle');
 
 // API Configuration
 const API_BASE = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
@@ -20,11 +21,19 @@ let lastWordData = null;
 init();
 
 function init() {
+  // Theme
+  const theme = localStorage.getItem('wordly_theme') || 'dark';
+  setTheme(theme);
+
+  // Saved words
   renderSaved();
+
+  // Events
   form.addEventListener('submit', onSearchSubmit);
   playAudioBtn.addEventListener('click', () => audioEl.play());
   saveWordBtn.addEventListener('click', onSaveWord);
   clearSavedBtn.addEventListener('click', clearSaved);
+  themeToggle.addEventListener('click', toggleTheme);
 }
 
 async function onSearchSubmit(e) {
@@ -296,4 +305,15 @@ function highlightIfSaved(word) {
       ? '0 0 0 3px rgba(122,162,255,0.18)'
       : 'none';
   }
+}
+
+// Theme functionality
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('wordly_theme', theme);
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  setTheme(current === 'dark' ? 'light' : 'dark');
 }
