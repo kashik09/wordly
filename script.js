@@ -15,7 +15,7 @@ function init() {
   form.addEventListener('submit', onSearchSubmit);
 }
 
-function onSearchSubmit(e) {
+async function onSearchSubmit(e) {
   e.preventDefault();
   const word = wordInput.value.trim();
 
@@ -24,7 +24,42 @@ function onSearchSubmit(e) {
     return;
   }
 
-  console.log('Searching for:', word);
+  resetMessages();
+  setLoading(true, `Searching "${word}"...`);
+
+  try {
+    const data = await fetchWord(word);
+    console.log('Word data:', data);
+    setLoading(false, 'Done.');
+  } catch (err) {
+    setLoading(false, '');
+    showError(err.message || 'Something went wrong.');
+  }
+}
+
+async function fetchWord(word) {
+  const res = await fetch(`${API_BASE}${encodeURIComponent(word)}`);
+
+  if (!res.ok) {
+    let detail = 'Word not found.';
+    try {
+      const body = await res.json();
+      if (body && body.message) detail = body.message;
+    } catch (_) {}
+    throw new Error(detail);
+  }
+
+  return res.json();
+}
+
+function resetMessages() {
+  statusEl.textContent = '';
+  errorEl.textContent = '';
+}
+
+function setLoading(isLoading, message) {
+  statusEl.textContent = message || '';
+  form.querySelector('button[type="submit"]').disabled = isLoading;
 }
 
 function showError(msg) {
