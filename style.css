@@ -224,6 +224,17 @@ body {
   box-shadow: 0 0 0 3px rgba(122,162,255,0.18);
 }
 
+.meaning a {
+  color: var(--accent);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.meaning a:hover {
+  color: #5a8fff;
+  text-decoration: none;
+}
+
 .footer {
   margin-top: 16px;
   color: var(--muted);
